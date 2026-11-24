@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-lc",
+        "source ~/.nvm/nvm.sh >/dev/null 2>&1; nvm use 26 >/dev/null 2>&1; pnpm dev"
+      ],
+      "port": 3000
+    }
+  ]
+}
