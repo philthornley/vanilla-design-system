@@ -9,3 +9,7 @@ storybook-static
 .env
 .env.local
 coverage
+next-env.d.ts
+*.code-workspace
+
+*storybook.log
