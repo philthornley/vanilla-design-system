@@ -34,7 +34,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install Playwright browsers
-        run: pnpm --filter storybook exec playwright install --with-deps chromium
+        run: pnpm --filter @workspace/storybook exec playwright install --with-deps chromium
 
       - name: Lint
         run: pnpm lint
@@ -77,7 +77,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build Storybook
-        run: pnpm --filter storybook build
+        run: pnpm --filter @workspace/storybook build
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
