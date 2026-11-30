@@ -8,6 +8,11 @@
     "moduleResolution": "Bundler",
     "allowJs": true,
     "jsx": "preserve",
-    "noEmit": true
+    "noEmit": true,
+    // Next's own generated .next/dev/types/validator.ts intentionally
+    // imports types it doesn't use, for route type-checking. eslint-config-next
+    // already covers unused-var detection for app source with full type info.
+    "noUnusedLocals": false,
+    "noUnusedParameters": false
   }
 }

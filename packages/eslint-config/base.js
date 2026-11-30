@@ -13,6 +13,9 @@ const require = createRequire(import.meta.url)
  * @type {import("eslint").Linter.Config[]}
  */
 export const config = [
+  {
+    files: ["**/*.{js,mjs,cjs,jsx,ts,tsx,mts,cts}"],
+  },
   js.configs.recommended,
   eslintConfigPrettier,
   {
@@ -22,6 +25,7 @@ export const config = [
         requireConfigFile: false,
         babelOptions: {
           presets: [require.resolve("@babel/preset-typescript")],
+          plugins: [require.resolve("@babel/plugin-syntax-jsx")],
         },
       },
     },
@@ -30,6 +34,12 @@ export const config = [
     },
     rules: {
       "turbo/no-undeclared-env-vars": "warn",
+      // The babel parser has no type information, so it can't see type-only
+      // references (e.g. a type used only in a parameter annotation) and
+      // misreports them as undefined/unused. `tsc --noEmit` (with
+      // noUnusedLocals/noUnusedParameters) already covers both correctly.
+      "no-undef": "off",
+      "no-unused-vars": "off",
     },
   },
   {

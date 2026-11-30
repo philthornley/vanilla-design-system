@@ -7,8 +7,10 @@
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
+    "build": "node tokens/build.mjs",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
+    "tokens:build": "node tokens/build.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -34,6 +36,7 @@
     "@workspace/typescript-config": "workspace:*",
     "eslint": "^10",
     "storybook": "10.6.8",
+    "style-dictionary": "5.8.0",
     "tailwindcss": "^4",
     "typescript": "6.0.3"
   },
